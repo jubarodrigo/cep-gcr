@@ -40,6 +40,18 @@ func TestRouterIntegration(t *testing.T) {
 	ts := httptest.NewServer(app)
 	t.Cleanup(ts.Close)
 
+	t.Run("root", func(t *testing.T) {
+		resp, err := http.Get(ts.URL + "/")
+		if err != nil {
+			t.Fatalf("request failed: %v", err)
+		}
+		defer resp.Body.Close()
+
+		if resp.StatusCode != http.StatusOK {
+			t.Fatalf("status = %d, want %d", resp.StatusCode, http.StatusOK)
+		}
+	})
+
 	t.Run("health", func(t *testing.T) {
 		resp, err := http.Get(ts.URL + "/health")
 		if err != nil {
