@@ -18,13 +18,17 @@ func main() {
 		port = "8080"
 	}
 
-	apiKey := os.Getenv("WEATHER_API_KEY")
+	apiKey := os.Getenv("GOOGLE_MAPS_API_KEY")
 	if apiKey == "" {
-		log.Fatal("WEATHER_API_KEY environment variable is required")
+		log.Fatal("GOOGLE_MAPS_API_KEY environment variable is required")
 	}
 
 	viaCEPClient := cep.NewViaCEPClient(os.Getenv("VIACEP_BASE_URL"))
-	weatherClient := weather.NewWeatherAPIClient(apiKey, os.Getenv("WEATHER_API_BASE_URL"))
+	weatherClient := weather.NewGoogleWeatherClient(
+		apiKey,
+		os.Getenv("GOOGLE_WEATHER_BASE_URL"),
+		os.Getenv("GOOGLE_GEOCODING_BASE_URL"),
+	)
 	weatherService := service.NewWeatherService(viaCEPClient, weatherClient)
 	weatherHandler := handler.NewWeatherHandler(weatherService)
 

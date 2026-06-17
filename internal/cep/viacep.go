@@ -34,6 +34,7 @@ func NewViaCEPClient(baseURL string) *ViaCEPClient {
 
 type viaCEPResponse struct {
 	Localidade string       `json:"localidade"`
+	UF         string       `json:"uf"`
 	Erro       flexibleBool `json:"erro"`
 }
 
@@ -87,5 +88,5 @@ func (c *ViaCEPClient) GetLocation(ctx context.Context, zipcode string) (string,
 		return "", domain.ErrZipcodeNotFound
 	}
 
-	return payload.Localidade, nil
+	return fmt.Sprintf("%s, %s, Brazil", payload.Localidade, payload.UF), nil
 }

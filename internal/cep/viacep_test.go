@@ -16,6 +16,7 @@ func TestViaCEPClient_GetLocation(t *testing.T) {
 		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			_ = json.NewEncoder(w).Encode(map[string]any{
 				"localidade": "São Paulo",
+				"uf":         "SP",
 				"erro":       false,
 			})
 		}))
@@ -26,8 +27,8 @@ func TestViaCEPClient_GetLocation(t *testing.T) {
 		if err != nil {
 			t.Fatalf("unexpected error: %v", err)
 		}
-		if location != "São Paulo" {
-			t.Fatalf("location = %q, want %q", location, "São Paulo")
+		if location != "São Paulo, SP, Brazil" {
+			t.Fatalf("location = %q, want %q", location, "São Paulo, SP, Brazil")
 		}
 	})
 
